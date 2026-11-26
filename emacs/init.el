@@ -19,7 +19,8 @@
 
 (setq use-package-compute-statistics 't)
 
-;; For more information, please refer to <http://unlicense.org>
+(setopt visible-bell 't)
+
 (use-package files
     :custom
     (backup-directory-alist `(("." . "~/.cache/emacs/backups")))
@@ -40,7 +41,7 @@
   (eat-eshell-mode)
   (setq eshell-visual-commands '()))
 
-(setq initial-buffer-choice 'eshell)
+(setopt initial-buffer-choice 'eshell)
 
 (use-package frames-only-mode
   :bind ("C-x 5 9" . frames-only-mode))
@@ -125,24 +126,6 @@
     (seq-filter #'file-directory-p)
     (seq-filter #'my-howm-subsubdir-exclude)))
 
-(use-package org-fc
-  :load-path "~/Projects/org-fc"
-  :custom
-  (org-fc-directories (my-howm-subsubdirs))
-  (org-fc-review-history-file "~/howm/.org-fc-reviews.tsv")
-  :config
-
-  (defun org-fc-awk--find (paths)
-    "Original org-fc-awk--find modified for use with .txt files"
-    (format
-     "find -L %s -type f -name \"*.txt\" -not -name \".*\"  -print0" ;;
-     (mapconcat  (lambda (path)
-		   (shell-quote-argument (expand-file-name path)))
-                 paths " ")))
-
-  (setq org-fc-default-algo 'fsrs6)
-  (require 'org-fc-hydra)
-  (require 'org-fc-algo-fsrs))
 
 (use-package org-srs
   :custom org-srs-query-directory-file-regexp (rx (seq bos (not (any ".")) (*? anything) ".txt" eos)))
@@ -185,7 +168,7 @@
 (use-package pyvenv
   :commands (pyvenv-activate pyvenv-workon))
 
-(use-package pydoc);; app-emacs/pydoc::melpa
+
 (use-package slime :commands (slime)) ;; app-emacs/slime::akater
 
 (when (executable-find "sbcl")
@@ -327,7 +310,6 @@
 
 (use-package telega
   :custom
-  (telega-debug 't)
   (telega-chat-send-message-on-ret "ignore")
   :bind ("C-<return>" . telega-chatbuf-input-send)
   :commands (telega)
@@ -346,3 +328,16 @@
 
 
 (use-package rmsbolt)
+
+(setq auth-sources '(default
+                          "secrets:session"))
+
+;; (use-package jabber
+;;   :config
+;;   (setq jabber-account-list
+;;         `(("user@example.org"
+;;            (:password . ,(auth-source-pass-get 'secret "xmpp/example.org")))))
+;;   (jabber-modeline-mode 1)
+;;   :bind-keymap (("C-x C-j" . jabber-global-keymap))
+;;   :hook (kill-emacs . jabber-disconnect))
+
