@@ -1,3 +1,4 @@
+  ;; -*- lexical-binding: t; -*-
 ;; cyrillic-colemak input method, based on cyrillic-dvorak
 ;; license is unlicense, see the end of file
 ;; https://github.com/defanor/cyrillic-colemak

@@ -1,3 +1,4 @@
+;;  -*- lexical-binding: t; -*-
 ;; coping with codepages on MS windows
 ;; This part should be loaded before reading org files
 ;; to make it possible to read 1/3
