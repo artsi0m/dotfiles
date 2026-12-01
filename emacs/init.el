@@ -170,10 +170,7 @@
   :commands (pyvenv-activate pyvenv-workon))
 
 
-(use-package slime :commands (slime)) ;; app-emacs/slime::akater
 
-(when (executable-find "sbcl")
-  (setq inferior-lisp-program "sbcl"))
 
 
 (use-package yaml-mode) ;; app-emacs/yaml-mode::gentoo
@@ -198,72 +195,9 @@
 ;; (use-package ansible-doc
 ;;   :hook (ansible-mode . ansible-doc-mode))
 
-(require 'cl-macs)
-(require 'sudo-edit)
-(require 'portage)
-(require 'akater-conf)
-
-(use-package ctable :ensure nil :defer t
-  :config
-  (setq ctbl:default-rendering-param
-        (make-ctbl:param
-         :display-header      t
-         :fixed-header        nil
-         :bg-colors           nil
-         :vline-colors        "DarkGray"
-         :hline-colors        "DarkGray"
-         :draw-vlines         'all
-         :draw-hlines         '(1)
-         :vertical-line       ?│
-         :horizontal-line     ?─
-         :left-top-corner     ?┌
-         :right-top-corner    ?┐
-         :left-bottom-corner  ?└
-         :right-bottom-corner ?┘
-         :top-junction        ?┬
-         :bottom-junction     ?┴
-         :left-junction       ?├
-         :right-junction      ?┤
-         :cross-junction      ?┼)))
-
-(use-package portage-navi :ensure nil
-  :custom
-  (pona:package-equery-use-native-highlighting t)
-  :bind (:map pona:package-detail-mode-map
-              ("t" . portage-toggle-use-flag-at-point)))
-(use-package portage
-  :commands ( portage-depclean portage-deselect
-              portage-emerge-mode
-              portage-emerge-preserved-rebuild
-              portage-emerge-pv portage-emerge-oneshot
-              portage-sync portage-full-upgrade
-              ;; With smart-live-rebuild:
-              ;; portage-smart-live-rebuild
-              portage-install portage-uninstall
-              ;; With pona:
-              ;; portage-package-details
-              portage-refresh-cache
-              portage-eselect-module-set portage-eselect-emacs-set
-              eselect)
-  :config (defalias 'eselect 'portage-trivial-eselect)
-  :custom
-  (portage-dedicated-use-flags-file-relative "package.use/99-adhoc")
-  (portage-load-site-gentoo-d-changes-on-install t))
-
-(use-package portage-emerge-mode
-  :custom (portage-load-site-gentoo-d-changes-on-install t))
-
-(use-package portage-toggle-use
-  :commands (portage-toggle-useflag))
-
-(use-package portage-elisp-set
-  :commands (portage-update-elisp-set))
-
 
 
 (setopt markdown-command "markdown2")
-
-
 
 (use-package helm-info)
 
@@ -330,15 +264,89 @@
 
 (use-package rmsbolt)
 
-(setq auth-sources '(default
-                          "secrets:session"))
+(setopt auth-sources '(default
+		       "secrets:Secrets"
+                       "~/.authinfo"))
 
-;; (use-package jabber
-;;   :config
-;;   (setq jabber-account-list
-;;         `(("user@example.org"
-;;            (:password . ,(auth-source-pass-get 'secret "xmpp/example.org")))))
-;;   (jabber-modeline-mode 1)
-;;   :bind-keymap (("C-x C-j" . jabber-global-keymap))
-;;   :hook (kill-emacs . jabber-disconnect))
 
+(use-package jabber
+  ;; secrets.el starts working properly from the version 31
+  :when (> emacs-major-version 30)
+  :config
+  (setq jabber-account-list
+        `(("artsi0m@yax.im"
+           (:password . ,(secrets-get-secret "Default" "xmpp:artsi0m@yax.im")))))
+  (jabber-modeline-mode 1)
+  :bind-keymap (("C-x C-j" . jabber-global-keymap))
+  :bind (:map jabber-chat-mode-map
+	      ("C-<return>" . jabber-chat-goto-reply-target-or-send)
+	      ("RET". jabber-chat-newline))
+  :hook (kill-emacs . jabber-disconnect))
+
+
+
+ ;;;;;;;;;;;;;;;;;;;;;;;;;
+ ;; Akater's stuff I <3 ;;
+ ;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package slime :commands (slime)
+;; app-emacs/slime::akater
+  :init (when (executable-find "sbcl")
+	  (setopt inferior-lisp-program "sbcl")))
+
+(require 'cl-macs)
+(require 'sudo-edit)
+(require 'portage)
+(require 'akater-conf)
+
+
+(use-package portage
+  :commands ( portage-depclean portage-deselect
+              portage-emerge-mode
+              portage-emerge-preserved-rebuild
+              portage-emerge-pv portage-emerge-oneshot
+              portage-sync portage-full-upgrade
+              ;; With smart-live-rebuild:
+              ;; portage-smart-live-rebuild
+              portage-install portage-uninstall
+              ;; With pona:
+              ;; portage-package-details
+              portage-refresh-cache
+              portage-eselect-module-set portage-eselect-emacs-set
+              eselect)
+  :config (defalias 'eselect 'portage-trivial-eselect)
+  :custom
+  (portage-load-site-gentoo-d-changes-on-install t))
+
+(use-package portage-emerge-mode
+  :custom (portage-load-site-gentoo-d-changes-on-install t))
+
+(use-package portage-toggle-use
+  :commands (portage-toggle-useflag))
+
+(use-package portage-elisp-set
+  :commands (portage-update-elisp-set))
+
+
+(use-package ctable :ensure nil :defer t
+  :config
+  (setq ctbl:default-rendering-param
+        (make-ctbl:param
+         :display-header      t
+         :fixed-header        nil
+         :bg-colors           nil
+         :vline-colors        "DarkGray"
+         :hline-colors        "DarkGray"
+         :draw-vlines         'all
+         :draw-hlines         '(1)
+         :vertical-line       ?│
+         :horizontal-line     ?─
+         :left-top-corner     ?┌
+         :right-top-corner    ?┐
+         :left-bottom-corner  ?└
+         :right-bottom-corner ?┘
+         :top-junction        ?┬
+         :bottom-junction     ?┴
+         :left-junction       ?├
+         :right-junction      ?┤
+         :cross-junction      ?┼)))
