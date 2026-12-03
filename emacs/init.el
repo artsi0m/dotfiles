@@ -247,14 +247,14 @@
   :custom
   (telega-chat-send-message-on-ret "ignore")
   (telega-date-format-alist
-   '((today . "%Y-%m-%d %H:%M")
-    (this-week . "%Y-%m-%d %H:%M")
-    (old . "%Y-%m-%d")
-    (date . "%Y-%m-%d")
+   '((today . "%F %H:%M")
+    (this-week . "%F %H:%M")
+    (old . "%F")
+    (date . "%F")
     (time . "%H:%M")
-    (date-time . "%Y-%m-%d %H:%M")
-    (date-long . "%Y-%m-%d")
-    (date-break-bar . "%Y-%m-%d %a")))
+    (date-time . "%F %H:%M")
+    (date-long . "%F")
+    (date-break-bar . "%F %a")))
   :bind ("C-<return>" . telega-chatbuf-input-send)
   :commands (telega)
   :config
@@ -290,6 +290,8 @@
   :bind (:map jabber-chat-mode-map
 	      ("C-<return>" . jabber-chat-goto-reply-target-or-send)
 	      ("RET". jabber-chat-newline))
+  :custom
+  (jabber-chat-buffer-show-avatar t)
   :hook (kill-emacs . jabber-disconnect))
 
 
