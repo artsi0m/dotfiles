@@ -246,6 +246,15 @@
 (use-package telega
   :custom
   (telega-chat-send-message-on-ret "ignore")
+  (telega-date-format-alist
+   '((today . "%Y-%m-%d %H:%M")
+    (this-week . "%Y-%m-%d %H:%M")
+    (old . "%Y-%m-%d")
+    (date . "%Y-%m-%d")
+    (time . "%H:%M")
+    (date-time . "%Y-%m-%d %H:%M")
+    (date-long . "%Y-%m-%d")
+    (date-break-bar . "%Y-%m-%d %a")))
   :bind ("C-<return>" . telega-chatbuf-input-send)
   :commands (telega)
   :config
