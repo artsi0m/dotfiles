@@ -291,6 +291,8 @@
 	      ("C-<return>" . jabber-chat-goto-reply-target-or-send)
 	      ("RET". jabber-chat-newline))
   :custom
+  (jabber-chat-time-format "%F %H:%M")
+  (jabber-chat-delayed-time-format "%F %H:%M")
   (jabber-chat-buffer-show-avatar t)
   :hook (kill-emacs . jabber-disconnect))
 
