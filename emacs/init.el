@@ -244,17 +244,19 @@
   (delete-dups gnus-secondary-select-methods))
 
 (use-package telega
+  :init (add-hook 'telega-msg-ignore-predicates
+		  (telega-match-gen-predicate 'msg '(sender is-blocked)))
   :custom
   (telega-chat-send-message-on-ret "ignore")
   (telega-date-format-alist
-   '((today . "%F %H:%M")
-    (this-week . "%F %H:%M")
-    (old . "%F")
-    (date . "%F")
-    (time . "%H:%M")
-    (date-time . "%F %H:%M")
-    (date-long . "%F")
-    (date-break-bar . "%F %a")))
+   '((today . "[%F %H:%M]")
+     (this-week . "[%F %H:%M]")
+     (old . "[%F]")
+     (date . "[%F]")
+     (time . "[%F %H:%M]")
+     (date-time . "[%F %H:%M]")
+     (date-long . "[%F]")
+     (date-break-bar . "%F %a %H:%M")))
   :bind ("C-<return>" . telega-chatbuf-input-send)
   :commands (telega)
   :config
@@ -277,6 +279,7 @@
 		       "secrets:Secrets"
                        "~/.authinfo"))
 
+(require 'secrets)
 
 (use-package jabber
   ;; secrets.el starts working properly from the version 31
@@ -292,8 +295,8 @@
 	      ("RET". jabber-chat-newline))
   :custom
   (jabber-rare-time-format "%F %H:00 %a")
-  (jabber-chat-time-format "%F %H:%M")
-  (jabber-chat-delayed-time-format "%F %H:%M")
+  (jabber-chat-time-format "[%F %H:%M]")
+  (jabber-chat-delayed-time-format "[%F %H:%M]")
   :hook (kill-emacs . jabber-disconnect))
 
 
