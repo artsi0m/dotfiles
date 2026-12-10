@@ -81,9 +81,10 @@
 (use-package howm
   :init (when (not (eq system-type 'windows-nt))
           (setq howm-view-use-grep t))
+  ;; Avoid conflicts with Org-mode by changing Howm's prefix from "C-c ,".
   (setq howm-prefix (kbd "C-c ;"))
   :custom
-  ;; Avoid conflicts with Org-mode by changing Howm's prefix from "C-c ,".
+  (howm-dtime-format "[%F %a %H:%M]")
   (howm-search-other-dir t))
 
 
@@ -131,7 +132,7 @@
 (use-package org-srs
   :custom org-srs-query-directory-file-regexp (rx (seq bos (not (any ".")) (*? anything) ".txt" eos)))
 
-;; Use C locale for time. Needed for org-pomodoro on windows
+;; Use C locale for time. Time tracking and dates in org-mode
 (setq system-time-locale "C")
 
 (use-package org-pomodoro
@@ -249,12 +250,12 @@
   :custom
   (telega-chat-send-message-on-ret "ignore")
   (telega-date-format-alist
-   '((today . "[%F %H:%M]")
-     (this-week . "[%F %H:%M]")
+   '((today . "[%F %a %H:%M]")
+     (this-week . "[%F %a %H:%M]")
      (old . "[%F]")
      (date . "[%F]")
-     (time . "[%F %H:%M]")
-     (date-time . "[%F %H:%M]")
+     (time . "[%F %a %H:%M]")
+     (date-time . "[%F %a %H:%M]")
      (date-long . "[%F]")
      (date-break-bar . "%F %a %H:%M")))
   :bind ("C-<return>" . telega-chatbuf-input-send)
@@ -294,9 +295,9 @@
 	      ("C-<return>" . jabber-chat-goto-reply-target-or-send)
 	      ("RET". jabber-chat-newline))
   :custom
-  (jabber-rare-time-format "%F %H:00 %a")
-  (jabber-chat-time-format "[%F %H:%M]")
-  (jabber-chat-delayed-time-format "[%F %H:%M]")
+  (jabber-rare-time-format "%F %a %H:00 %a")
+  (jabber-chat-time-format "[%F %a %H:%M]")
+  (jabber-chat-delayed-time-format "[%F %a %H:%M]")
   :hook (kill-emacs . jabber-disconnect))
 
 
