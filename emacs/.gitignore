@@ -1,5 +1,8 @@
 # -*- mode: gitignore; -*-
 
+# Bonsai
+user-lisp/howm-use-any-markup/
+
 # I decided that custom should be local for each machine
 custom.el
 
