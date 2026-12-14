@@ -5,7 +5,7 @@ command term "xterm"
 command lock "xscreensaver-command -lock"
 
 unbind-key all
-bind-key S4-ampersand "rofi -show drun"
+bind-key S4-ampersand "rofi -show-icons -show drun"
 bind-key C4-ampersand menu-exec
 bind-key S4-Return term
 
