@@ -280,7 +280,8 @@
 		       "secrets:Secrets"
                        "~/.authinfo"))
 
-(require 'secrets)
+(use-package secrets :when (> emacs-major-version 30))
+
 
 (use-package jabber
   ;; secrets.el starts working properly from the version 31
@@ -307,17 +308,18 @@
  ;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (use-package slime :commands (slime)
-;; app-emacs/slime::akater
+  ;; app-emacs/slime::akater
+  :when (< emacs-major-version 31)
   :init (when (executable-find "sbcl")
 	  (setopt inferior-lisp-program "sbcl")))
 
-(require 'cl-macs)
-(require 'sudo-edit)
-(require 'portage)
-(require 'akater-conf)
+(use-package cl-macs :when (< emacs-major-version 31))
+(use-package akater-conf :when (< emacs-major-version 31))
+(use-package sudo-edit :when (< emacs-major-version 31))
 
 
 (use-package portage
+  :when (< emacs-major-version 31)
   :commands ( portage-depclean portage-deselect
               portage-emerge-mode
               portage-emerge-preserved-rebuild
@@ -336,16 +338,20 @@
   (portage-load-site-gentoo-d-changes-on-install t))
 
 (use-package portage-emerge-mode
+  :when (< emacs-major-version 31)
   :custom (portage-load-site-gentoo-d-changes-on-install t))
 
 (use-package portage-toggle-use
+  :when (< emacs-major-version 31)
   :commands (portage-toggle-useflag))
 
 (use-package portage-elisp-set
+  :when (< emacs-major-version 31)
   :commands (portage-update-elisp-set))
 
 
 (use-package ctable :ensure nil :defer t
+  :when (< emacs-major-version 31)
   :config
   (setq ctbl:default-rendering-param
         (make-ctbl:param
