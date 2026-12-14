@@ -83,14 +83,15 @@
           (setq howm-view-use-grep t))
   ;; Avoid conflicts with Org-mode by changing Howm's prefix from "C-c ,".
   (setq howm-prefix (kbd "C-c ;"))
+  (setq howm-dtime-format "[%F %a %H:%M]")
   :custom
-  (howm-dtime-format "[%F %a %H:%M]")
   (howm-search-other-dir t))
 
 
 (use-package howm-use-any-markup
-  :vc (:url "https://github.com/artsi0m/howm-use-any-markup")
-  :ensure t)
+  :load-path "user-lisp/howm-use-any-markup")
+
+
 
 (defun my-org-agenda-file-names-in-howm ()
   "Return list of absoulute filenames of files with :agenda: tag in howm"
@@ -245,8 +246,6 @@
   (delete-dups gnus-secondary-select-methods))
 
 (use-package telega
-  :init (add-hook 'telega-msg-ignore-predicates
-		  (telega-match-gen-predicate 'msg '(sender is-blocked)))
   :custom
   (telega-chat-send-message-on-ret "ignore")
   (telega-date-format-alist
@@ -259,7 +258,6 @@
      (date-long . "[%F]")
      (date-break-bar . "%F %a %H:%M")))
   :bind ("C-<return>" . telega-chatbuf-input-send)
-  :commands (telega)
   :config
   (telega-notifications-mode 1)
   (define-key global-map (kbd "C-c t") telega-prefix-map)
@@ -289,7 +287,8 @@
   :config
   (setq jabber-account-list
         `(("artsi0m@yax.im"
-           (:password . ,(secrets-get-secret "Default" "xmpp:artsi0m@yax.im")))))
+           (:password . ,(or (secrets-get-secret "Secrets" "xmpp:artsi0m@yax.im")
+			     (secrets-get-secret "Default" "xmpp:artsi0m@yax.im"))))))
   (jabber-modeline-mode 1)
   :bind-keymap (("C-x C-j" . jabber-global-keymap))
   :bind (:map jabber-chat-mode-map
