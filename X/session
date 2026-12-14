@@ -17,7 +17,8 @@ fi
 
 xrdb ~/.config/X/resources
 
-slstatus -s | dzen2 -bg '#ffffff' -fg '#7c3192' -fn "Iosevka" &
+slstatus -s | dzen2 -fg '#870002' -bg '#fed2d1' -fn "Iosevka" -ta l &
+
 
 xwallpaper --daemon --center /home/artsi0m/Pictures/MemesWP.jpg
 

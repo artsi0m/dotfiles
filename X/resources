@@ -29,3 +29,5 @@ Xcursor.theme: gentoo-silver
 Emacs.font:Iosevka-12
 Emacs.pane.menubar.font: Iosevka-12
 emacs.fontBackend: xft
+*.foreground: #870002
+*.background: #fed2d1
