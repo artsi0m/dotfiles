@@ -131,7 +131,7 @@
 
 
 (use-package org
-  :custom (org-clock-clocktable-default-properties '(maxlevel :5 :fileskip0 t :scope agenda :hidefiles t)))
+  :custom (org-clock-clocktable-default-properties '(:maxlevel 5 :fileskip0 t :scope agenda :hidefiles t)))
 
 (use-package org-srs
   :custom (org-srs-query-directory-file-regexp (rx (seq bos (not (any ".")) (*? anything) ".txt" eos))))
