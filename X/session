@@ -10,10 +10,6 @@ xrandr --output eDP-1 --dpi 192 --scale 1
 
 
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
-
-if [ -x /usr/bin/dbus-launch -a -z "${DBUS_SESSION_BUS_ADDRESS}" ]; then
-    eval $(dbus-launch --sh-syntax --exit-with-x11)
-fi
     
 dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
 
