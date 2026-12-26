@@ -130,8 +130,11 @@
     (seq-filter #'my-howm-subsubdir-exclude)))
 
 
+(use-package org
+  :custom (org-clock-clocktable-default-properties '(maxlevel :5 :fileskip0 t :scope agenda :hidefiles t)))
+
 (use-package org-srs
-  :custom org-srs-query-directory-file-regexp (rx (seq bos (not (any ".")) (*? anything) ".txt" eos)))
+  :custom (org-srs-query-directory-file-regexp (rx (seq bos (not (any ".")) (*? anything) ".txt" eos))))
 
 ;; Use C locale for time. Time tracking and dates in org-mode
 (setq system-time-locale "C")
@@ -247,6 +250,7 @@
 
 (use-package telega
   :custom
+  (telega-emoji-use-images nil)
   (telega-chat-send-message-on-ret "ignore")
   (telega-date-format-alist
    '((today . "[%F %a %H:%M]")
@@ -257,7 +261,8 @@
      (date-time . "[%F %a %H:%M]")
      (date-long . "[%F]")
      (date-break-bar . "%F %a %H:%M")))
-  :bind ("C-<return>" . telega-chatbuf-input-send)
+  :bind (:map telega-chat-mode-map
+	 ("C-<return>" . telega-chatbuf-input-send))
   :config
   (telega-notifications-mode 1)
   (define-key global-map (kbd "C-c t") telega-prefix-map)
@@ -282,6 +287,7 @@
 
 
 (use-package jabber
+  :init (require 'secrets) ;; should've done better
   ;; secrets.el starts working properly from the version 31
   :when (> emacs-major-version 30)
   :config
