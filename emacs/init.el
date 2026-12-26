@@ -255,11 +255,11 @@
   (telega-date-format-alist
    '((today . "[%F %a %H:%M]")
      (this-week . "[%F %a %H:%M]")
-     (old . "[%F]")
-     (date . "[%F]")
+     (old . "[%F %a %H:%M]")
+     (date . "[%F %a %H:%M]")
      (time . "[%F %a %H:%M]")
      (date-time . "[%F %a %H:%M]")
-     (date-long . "[%F]")
+     (date-long . "[%F %a %H:%M]")
      (date-break-bar . "%F %a %H:%M")))
   :bind (:map telega-chat-mode-map
 	 ("C-<return>" . telega-chatbuf-input-send))
